@@ -1,0 +1,15 @@
+{
+  "name": "sales_genie_space",
+  "displayName": "Sales Genie Space",
+  "curatedAssets": [
+    "main.sales.sales_metrics",
+    "main.sales.order_feedback_sentiment"
+  ],
+  "sampleQuestions": [
+    "What was total revenue last month?",
+    "Show orders with negative feedback in the last 30 days",
+    "What is the average order value for the last quarter?"
+  ],
+  "instructions": "Prefer MEASURE() references to the sales_metrics metric view when answering KPI questions. Use order_feedback_sentiment for sentiment and theme grounding; avoid querying raw order_feedback directly.",
+  "owner": "analytics-team@example.com"
+}

@@ -1,0 +1,5 @@
+order_id,customer_id,order_status,total_price,order_date,order_priority,clerk,ship_priority,order_comment
+1,101,COMPLETE,100.00,2026-11-01,LOW,clerk#1,0,"First order"
+2,102,COMPLETE,250.50,2026-11-02,HIGH,clerk#2,1,"Urgent delivery requested"
+3,103,PENDING,0.00,2026-11-03,MEDIUM,clerk#3,0,"Customer will confirm"
+4,104,COMPLETE,75.25,2026-11-04,LOW,clerk#4,0,"Great service"
