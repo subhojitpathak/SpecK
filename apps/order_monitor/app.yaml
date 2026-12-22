@@ -1,0 +1,20 @@
+name: order-monitor
+command: ["uvicorn", "server.app:create_app", "--host", "0.0.0.0", "--port", "${DATABRICKS_APP_PORT:-8000}"]
+resources:
+  - name: postgres
+    postgres:
+      # Bind the Lakebase branch and database at deploy time via valueFrom / databricks apps init --set
+      branch: ${LAKEBASE_POSTGRES_BRANCH:-"projects/<project>/branches/<branch>"}
+      database: ${LAKEBASE_POSTGRES_DATABASE:-"projects/<project>/branches/<branch>/databases/<database>"}
+      permission: CAN_CONNECT_AND_CREATE
+env:
+  # Databricks injects PGHOST/PGUSER/PGPASSWORD via valueFrom for Lakebase; placeholders shown for reviewers
+  PGHOST: ${LAKEBASE_POSTGRES_HOST:-""}
+  PGDATABASE: ${LAKEBASE_POSTGRES_DBNAME:-"databricks_postgres"}
+  PGUSER: ${LAKEBASE_POSTGRES_USER:-"db_user"}
+health_probe:
+  path: /api/health
+  interval_seconds: 15
+  timeout_seconds: 5
+  initial_delay_seconds: 5
+  # Databricks will poll this endpoint to check app readiness
