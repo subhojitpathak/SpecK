@@ -1,0 +1,13 @@
+endpoint_name: ai-demo-churn-endpoint
+served_entities:
+  - entity_name: ai_demo.churn.customer_churn
+    entity_version: null
+    workload_size: Small
+    scale_to_zero_enabled: true
+traffic_config:
+  routes:
+    - served_entity_name: ai_demo.churn.customer_churn-1
+      traffic_percentage: 100
+payload_logging:
+  enabled: false
+  redact_pii: true

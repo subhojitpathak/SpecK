@@ -1,0 +1,16 @@
+index_name: ai_demo.churn.support_ticket_index
+endpoint_name: ai-demo-churn-vs
+index_type: DELTA_SYNC
+delta_sync_index_spec:
+  source_table: ai_demo.churn.support_tickets
+  primary_key: ticket_id
+  embedding_source_columns:
+    - name: body
+      embedding_model_endpoint_name: databricks-gte-large-en
+  pipeline_type: TRIGGERED
+  columns_to_sync:
+    - ticket_id
+    - customer_id
+    - body
+    - created_at
+    - metadata
