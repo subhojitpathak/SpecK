@@ -1,0 +1,37 @@
+name: uc_robinhood_dev.testknight_test.trips_metrics
+display_name: NYC Taxi Metrics (dev)
+description: Governed KPIs for NYC Taxi demo (computed on trips_summary demo subset)
+measures:
+  - name: total_trips
+    display_name: Total Trips
+    expression: COUNT(1)
+    description: Total number of trips in the sample subset
+    type: NUMERIC
+  - name: total_fare_amount
+    display_name: Total Fare Amount
+    expression: SUM(fare_amount)
+    description: Sum of fare_amount
+    type: CURRENCY
+    format:
+      type: currency
+      currency_code: USD
+  - name: avg_trip_distance
+    display_name: Avg Trip Distance
+    expression: AVG(trip_distance)
+    description: Average trip distance in miles
+    type: NUMERIC
+    format:
+      type: decimal
+      decimal_places: 2
+  - name: avg_fare_per_mile
+    display_name: Avg Fare per Mile
+    expression: SUM(fare_amount) / NULLIF(SUM(trip_distance), 0)
+    description: Total fare divided by total miles (null-safe)
+    type: NUMERIC
+    format:
+      type: decimal
+      decimal_places: 2
+
+tables:
+  - name: uc_robinhood_dev.testknight_test.trips_summary
+    role: source

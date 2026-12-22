@@ -1,0 +1,42 @@
+{
+  "datasets": [
+    {
+      "name": "trips_summary_ds",
+      "asset_name": "uc_robinhood_dev.testknight_test.trips_summary"
+    },
+    {
+      "name": "trips_metrics_ds",
+      "asset_name": "uc_robinhood_dev.testknight_test.trips_metrics"
+    }
+  ],
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "Overview",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 1,
+          "widget": {
+            "type": "text",
+            "text": "NYC Taxi Live (dev)"
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": { "light": "#FCFCFC", "dark": "#1F272D" },
+      "widgetBackgroundColor": { "light": "#FFFFFF", "dark": "#11171C" },
+      "fontColor": { "light": "#11171C", "dark": "#E8ECF0" },
+      "selectionColor": { "light": "#2272B4", "dark": "#8ACAFF" },
+      "visualizationColors": ["#FFA600", "#FF7054", "#DE5582", "#995495", "#4E5185", "#1D425C", "#99DDB4"],
+      "widgetHeaderAlignment": "LEFT"
+    }
+  }
+}
