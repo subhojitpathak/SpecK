@@ -35,5 +35,5 @@ targets:
     variables:
       catalog: uc_robinhood_dev
       schema: testknight_test
-      warehouse_id: ""  # fill with your Serverless Starter Warehouse id when deploying
+      warehouse_id: "ee1abbe5e98cb5e7"  # Serverless Starter Warehouse (preconfigured for dev)
     description: "Development target for nyctaxi_live writing to uc_robinhood_dev.testknight_test"
