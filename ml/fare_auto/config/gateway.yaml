@@ -1,0 +1,11 @@
+# Gateway config (reference) for LocalGatewayClient
+endpoint_name: databricks-claude-sonnet-4-6
+rate_limit_per_minute: 10
+fallbacks:
+  - databricks-claude-sonnet-4-5
+  - databricks-gte-large-en
+payload_logging: false
+payload_logging_sample_rate: 0.01
+payload_pii_fields:
+  - pickup_zip
+  - dropoff_zip

@@ -1,0 +1,11 @@
+# Inference endpoint configuration template
+scale_to_zero: true
+traffic_split:
+  - name: candidate
+    weight: 10
+  - name: prod
+    weight: 90
+payload_logging:
+  enabled: false
+  sample_rate: 0.01
+  pii_masking: true
