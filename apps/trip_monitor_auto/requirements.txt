@@ -1,0 +1,5 @@
+# Team Standard: requirements for trip_monitor_auto
+fastapi
+uvicorn
+pydantic
+pytest
