@@ -1,0 +1,12 @@
+{
+  "dataset": "uc_robinhood_dev.testknight_test.trips_auto_metrics",
+  "questions": [
+    {"q": "How many trips did we have yesterday?", "metric": "total_trips", "hint": "filter by pickup_date = DATE_SUB(CURRENT_DATE(),1)"},
+    {"q": "What was total fare revenue last week?", "metric": "total_revenue", "hint": "filter by last 7 days"},
+    {"q": "What is the average distance of trips this month?", "metric": "avg_trip_distance", "hint": "filter by month"},
+    {"q": "What is the average fare per mile for short rides?", "metric": "avg_fare_per_mile", "hint": "filter by distance_bucket = '0-1'"},
+    {"q": "Show the daily trips trend for the last 30 days.", "metric": "total_trips", "hint": "time series by pickup_date"},
+    {"q": "Which category had the most revenue last quarter?", "metric": "total_revenue", "hint": "group by ai_category"},
+    {"q": "Top 3 hours by trip volume yesterday?", "metric": "total_trips", "hint": "group by pickup_hour"}
+  ]
+}
