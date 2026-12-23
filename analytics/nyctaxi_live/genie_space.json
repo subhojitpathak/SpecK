@@ -1,0 +1,13 @@
+{
+  "display_name": "NYC Taxi Live (dev) Genie Space",
+  "description": "Genie space for NYC Taxi demo referencing trips_summary and trips_metrics in uc_robinhood_dev.testknight_test",
+  "datasets": [
+    "uc_robinhood_dev.testknight_test.trips_summary",
+    "uc_robinhood_dev.testknight_test.trips_metrics"
+  ],
+  "sample_questions": [
+    "How many trips are in the sample?",
+    "What is the average fare per mile?",
+    "Show a few trip descriptions with their AI summaries"
+  ]
+}

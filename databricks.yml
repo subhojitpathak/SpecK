@@ -1,0 +1,39 @@
+bundle:
+  name: nyctaxi_live
+
+variables:
+  catalog:
+    default: uc_robinhood_dev
+  schema:
+    default: testknight_test
+  warehouse_id:
+    default: ""  # supply at deploy time or via target override
+
+resources:
+  jobs:
+    deploy_nyctaxi_live:
+      name: deploy_nyctaxi_live
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+      tasks:
+        - task_key: create_trips_summary_task
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: analytics/nyctaxi_live/sql/create_trips_summary.sql
+        - task_key: deploy_metric_view_task
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: analytics/nyctaxi_live/sql/trips_metrics_apply.sql
+
+targets:
+  dev:
+    variables:
+      catalog: uc_robinhood_dev
+      schema: testknight_test
+      warehouse_id: ""  # fill with your Serverless Starter Warehouse id when deploying
+    description: "Development target for nyctaxi_live writing to uc_robinhood_dev.testknight_test"
