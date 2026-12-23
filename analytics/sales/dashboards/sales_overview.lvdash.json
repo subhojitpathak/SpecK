@@ -1,0 +1,46 @@
+{
+  "datasets": [
+    {
+      "name": "ds_metrics",
+      "displayName": "Sales KPIs",
+      "asset_name": "sales_metrics"
+    },
+    {
+      "name": "ds_feedback",
+      "displayName": "Recent Negative Feedback",
+      "queryLines": [
+        "SELECT order_id, feedback_id, sentiment_label, summary, ai_provenance ",
+        "FROM order_feedback_sentiment ",
+        "WHERE sentiment_label = 'negative' ",
+        "ORDER BY feedback_id DESC ",
+        "LIMIT 50 "
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "main",
+      "displayName": "Overview",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "type": "text",
+            "text": "Sales Overview"
+          },
+          "position": {"x": 0, "y": 0, "width": 12, "height": 1}
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {"light": "#FCFCFC", "dark": "#1F272D"},
+      "widgetBackgroundColor": {"light": "#FFFFFF", "dark": "#11171C"},
+      "fontColor": {"light": "#11171C", "dark": "#E8ECF0"},
+      "selectionColor": {"light": "#2272B4", "dark": "#8ACAFF"},
+      "visualizationColors": ["#FFA600", "#FF7054", "#DE5582", "#995495", "#4E5185"]
+    }
+  }
+}

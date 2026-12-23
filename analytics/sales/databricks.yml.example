@@ -1,0 +1,13 @@
+# Example databricks.yml variables for bundle-based deployments
+bundle:
+  name: sales_analytics
+
+variables:
+  catalog:
+    default: main
+  schema:
+    default: sales
+  warehouse_id:
+    default: ""  # Fill with target SQL warehouse id when deploying
+
+# Note: This file is illustrative. Do not store secrets here.

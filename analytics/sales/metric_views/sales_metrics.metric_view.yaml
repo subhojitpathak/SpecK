@@ -1,0 +1,43 @@
+# Metric view: main.sales.sales_metrics
+# Author: analytics-team@example.com
+# Created: 2026-12-22
+# Description: Governed metric view exposing total_revenue, order_count, avg_order_value
+
+name: sales_metrics
+display_name: Sales Metrics
+description: Governed metric view for core sales KPIs: total revenue, order count, and average order value.
+version: 1
+
+# Source table(s)
+sources:
+  - name: orders
+    table: orders
+    # expected to run with dataset-catalog=main and dataset-schema=sales
+
+measures:
+  - name: total_revenue
+    display_name: Total Revenue
+    description: Sum of order total_price across orders
+    expression: SUM(`total_price`)
+    format: currency
+
+  - name: order_count
+    display_name: Number of Orders
+    description: Count of orders
+    expression: COUNT(`order_id`)
+    format: integer
+
+  - name: avg_order_value
+    display_name: Avg Order Value
+    description: Average order value = total_revenue / order_count
+    # Implementation note: expressed as a computed measure; consumers should use MEASURE(avg_order_value)
+    expression: MEASURE(total_revenue) / NULLIF(MEASURE(order_count), 0)
+    format: currency
+
+metadata:
+  owner: analytics-team@example.com
+  synonyms: [revenue, orders, aov]
+  # Governance notes
+  comment: |
+    This metric view defines governed measures for consumption by dashboards and Genie.
+    The source table is main.sales.orders. Ensure GRANTS are applied on the source tables.
