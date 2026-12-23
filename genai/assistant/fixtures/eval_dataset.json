@@ -1,0 +1,10 @@
+[
+  {
+    "inputs": { "query": "What is the typical fare for a short trip?" },
+    "expectations": { "expected_answer": "Less than $10", "expected_facts": ["fare < $10", "short trip"] }
+  },
+  {
+    "inputs": { "query": "How long does an average trip last?" },
+    "expectations": { "expected_answer": "About 15 minutes", "expected_facts": ["15 minutes", "trip_duration"] }
+  }
+]

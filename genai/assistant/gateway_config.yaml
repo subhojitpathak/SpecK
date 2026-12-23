@@ -1,0 +1,27 @@
+# Unity Gateway routing config (example)
+# Contains conservative placeholders for review. No secrets.
+
+routes:
+  - name: trips_query_route
+    match:
+      intent: "trips_query"
+    destination:
+      primary: "model_service:local_mock"
+      fallback: "model_service:small_fallback"
+    rate_limit:
+      requests_per_minute: 60
+      tokens_per_minute: 10000
+    telemetry:
+      enabled: true
+      tracking_id: "trips_gateway_v1"
+
+fallback_policy:
+  enabled: true
+  fallback_on_error: true
+  fallback_percentage: 10  # percent of traffic routed to fallback model when enabled
+
+telemetry:
+  usage_tracking: true
+  metrics_destination: "local"  # example placeholder; production may use a metrics sink
+
+# Do not include secrets or tokens in this file

@@ -1,0 +1,15 @@
+# Scorer configuration for MLflow GenAI evaluation
+scorers:
+  - name: groundedness
+    type: phrase_overlap
+    description: "Counts fraction of expected facts present in the prediction"
+    thresholds:
+      min: 0.5
+  - name: correctness
+    type: exact_match
+    description: "Exact normalized match on expected answer"
+    thresholds:
+      min: 1.0
+metadata:
+  created_by: "genai-assistant-local"
+  notes: "Local scorer config for unit tests. No judge model URIs are embedded here."

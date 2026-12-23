@@ -1,0 +1,18 @@
+{
+  "title": "Trips Assistant Evaluation Summary",
+  "timestamp": "2026-01-01T00:00:00Z",
+  "examples": [
+    {
+      "query": "What is the typical fare for a short trip?",
+      "prediction": "Less than $10",
+      "groundedness": 1.0,
+      "correct": true
+    },
+    {
+      "query": "How long does an average trip last?",
+      "prediction": "About 15 minutes",
+      "groundedness": 1.0,
+      "correct": true
+    }
+  ]
+}
