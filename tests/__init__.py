@@ -1,4 +1,5 @@
 """Team Standard: package marker for tests discovery.
+"""
 
 This package exists so that `python -m unittest discover -s tests` can import the start
 directory. It intentionally does not contain tests itself; tests are loaded from

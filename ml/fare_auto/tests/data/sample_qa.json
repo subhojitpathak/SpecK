@@ -1,0 +1,6 @@
+{
+  "examples": [
+    {"question": "What is the typical fare for a 2 mile trip?", "answer": "mocked answer: Question: What is the typical fare for a 2 mile trip?\nEvidence: [\"doc1\"]"},
+    {"question": "How long does a 1 mile trip take?", "answer": "mocked answer: Question: How long does a 1 mile trip take?\nEvidence: [\"doc2\"]"}
+  ]
+}
