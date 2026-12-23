@@ -1,0 +1,19 @@
+# Team Standard: deployment manifest for trip_monitor_auto
+# Minimal manifest referencing postgres resource and warehouse id via valueFrom
+name: trip_monitor_auto
+command: ["uvicorn", "apps.trip_monitor_auto.app:app", "--host", "0.0.0.0", "--port", "${DATABRICKS_APP_PORT:-8000}"]
+resources:
+  - name: postgres
+    postgres:
+      branch: ${LAKEBASE_POSTGRES_BRANCH_PLACEHOLDER}
+      database: ${LAKEBASE_POSTGRES_DATABASE_PLACEHOLDER}
+      permission: CAN_CONNECT_AND_CREATE
+  - name: warehouse
+    sql_warehouse:
+      id: ${DATABRICKS_WAREHOUSE_ID:-ee1abbe5e98cb5e7}
+env:
+  USE_MOCK_BACKEND: ${USE_MOCK_BACKEND:-true}
+health_check:
+  path: /api/health
+  interval: 10s
+  timeout: 5s
