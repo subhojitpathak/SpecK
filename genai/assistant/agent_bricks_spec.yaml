@@ -1,0 +1,44 @@
+# Agent Bricks spec: Knowledge Assistant scaffold
+# Example-only: references Unity Catalog table uc_robinhood_dev.testknight_test.trips_summary
+# Note: trips_summary omits zip code PII and is safe to reference in docs only.
+
+display_name: "Trips Knowledge Assistant"
+description: |
+  A Knowledge Assistant scaffold for the trips dataset. This example references
+  the Unity Catalog managed table uc_robinhood_dev.testknight_test.trips_summary
+  as a documented knowledge source. The YAML here is human-reviewable and used
+  for CI config validation only; it does NOT connect to Unity Catalog in tests.
+
+knowledge_assistants:
+  - name: trips_knowledge_assistant
+    display_name: "Trips KA"
+    description: "Retrieval-augmented KA that answers questions about trips_summary"
+    knowledge_sources:
+      - type: unity_catalog_table
+        # example-only: a Unity Catalog managed table with PII suppressed
+        reference: "uc_robinhood_dev.testknight_test.trips_summary"
+        description: "Managed trips summary (PII-suppressed) used as a retrieval source"
+    example_tools:
+      - name: retrieval
+        type: vector_search
+        config:
+          index_name: "trips_summary_index"  # example only
+
+# Optional Supervisor Agent scaffold
+supervisors:
+  - name: trips_supervisor_agent
+    display_name: "Trips Supervisor"
+    description: "Optional supervisor that supervises complex multi-step queries"
+    wiring:
+      - monitors: [trips_knowledge_assistant]
+        actions: [escalate_to_human, aggregate_report]
+
+# Owners and notes (no secrets)
+owners:
+  - team: data-science
+  - email: data-science@example.com
+
+# Audit notes
+notes: |
+  This is a scaffold for review. Replace example index names and model URIs when
+  promoting to production. Do NOT embed credentials or secret tokens in this file.
