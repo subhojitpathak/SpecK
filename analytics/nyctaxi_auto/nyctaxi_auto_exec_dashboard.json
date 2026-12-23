@@ -1,0 +1,99 @@
+{
+  "datasets": [
+    {
+      "name": "trips_metrics_ds",
+      "displayName": "Trips Metrics",
+      "asset_name": "uc_robinhood_dev.testknight_test.trips_auto_metrics"
+    },
+    {
+      "name": "trips_summary_ds",
+      "displayName": "Trips Summary",
+      "asset_name": "uc_robinhood_dev.testknight_test.trips_auto_summary"
+    }
+  ],
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "Executive Overview",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 1,
+          "widget": {
+            "type": "text",
+            "text": "NYC Taxi Executive (AUTO)"
+          }
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "width": 3,
+          "height": 3,
+          "widget": {
+            "type": "counter",
+            "query": {"name": "measure(total_trips)", "expression": "MEASURE(`Total Trips`)"},
+            "encodings": {"value": {"fieldName": "measure(Total Trips)", "displayName": "Total Trips"}}
+          }
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "width": 3,
+          "height": 3,
+          "widget": {
+            "type": "counter",
+            "query": {"name": "measure(total_revenue)", "expression": "MEASURE(`Total Revenue`)"},
+            "encodings": {"value": {"fieldName": "measure(Total Revenue)", "displayName": "Total Revenue"}}
+          }
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "width": 3,
+          "height": 3,
+          "widget": {
+            "type": "counter",
+            "query": {"name": "measure(avg_trip_distance)", "expression": "MEASURE(`Avg Trip Distance`)"},
+            "encodings": {"value": {"fieldName": "measure(Avg Trip Distance)", "displayName": "Avg Trip Distance"}}
+          }
+        },
+        {
+          "x": 9,
+          "y": 1,
+          "width": 3,
+          "height": 3,
+          "widget": {
+            "type": "counter",
+            "query": {"name": "measure(avg_fare_per_mile)", "expression": "MEASURE(`Avg Fare per Mile`)"},
+            "encodings": {"value": {"fieldName": "measure(Avg Fare per Mile)", "displayName": "Avg Fare per Mile"}}
+          }
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "width": 12,
+          "height": 6,
+          "widget": {
+            "type": "line",
+            "query": {"name": "daily_trips", "expression": "pickup_date, SUM(count_in_bucket) AS total_trips"},
+            "encodings": {"x": {"fieldName": "pickup_date", "displayName": "Date"}, "y": {"fieldName": "sum(total_trips)", "displayName": "Total Trips"}}
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": { "light": "#FCFCFC", "dark": "#1F272D" },
+      "widgetBackgroundColor": { "light": "#FFFFFF", "dark": "#11171C" },
+      "fontColor": { "light": "#11171C", "dark": "#E8ECF0" },
+      "selectionColor": { "light": "#2272B4", "dark": "#8ACAFF" },
+      "visualizationColors": ["#FFA600", "#FF7054", "#DE5582", "#995495", "#4E5185", "#1D425C", "#99DDB4"],
+      "widgetHeaderAlignment": "LEFT"
+    }
+  }
+}

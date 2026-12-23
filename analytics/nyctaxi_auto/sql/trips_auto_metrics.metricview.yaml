@@ -1,0 +1,41 @@
+name: uc_robinhood_dev.testknight_test.trips_auto_metrics
+display_name: NYC Taxi Auto Metrics (dev)
+description: Governed KPIs for NYC Taxi auto package (computed on trips_auto_summary)
+measures:
+  - name: total_trips
+    display_name: Total Trips
+    expression: COUNT(1)
+    description: Total number of trips (detailed + aggregated rows) in the summary
+    type: NUMERIC
+  - name: total_revenue
+    display_name: Total Revenue
+    expression: SUM(fare_amount)
+    description: Sum of fare_amount (USD)
+    type: CURRENCY
+    format:
+      type: currency
+      currency_code: USD
+  - name: avg_trip_distance
+    display_name: Avg Trip Distance
+    expression: AVG(trip_distance)
+    description: Average trip distance in miles
+    type: NUMERIC
+    format:
+      type: decimal
+      decimal_places: 2
+  - name: avg_fare_per_mile
+    display_name: Avg Fare per Mile
+    expression: CASE WHEN SUM(trip_distance) = 0 THEN NULL ELSE SUM(fare_amount) / NULLIF(SUM(trip_distance),0) END
+    description: Total fare divided by total miles (null-safe)
+    type: NUMERIC
+    format:
+      type: decimal
+      decimal_places: 2
+
+tables:
+  - name: uc_robinhood_dev.testknight_test.trips_auto_summary
+    role: source
+tags:
+  owner: '<data_owner_email@example.com>'
+  purpose: 'Executive KPIs for NYC Taxi auto pack'
+  pii: 'zip_codes_omitted'
