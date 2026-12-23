@@ -18,8 +18,7 @@ How to run (developer)
 1. Run local static tests:
    python -m unittest discover -s analytics/nyctaxi_live/tests
 
-2. Prepare databricks.yml dev target: set variables.dev.warehouse_id to your Serverless Starter Warehouse id
-   or pass it at deploy/run time via bundle overrides.
+2. Prepare databricks.yml dev target: the dev target is preconfigured with the Serverless Starter Warehouse id (ee1abbe5e98cb5e7). To use a different warehouse, override via bundle CLI (--var warehouse_id=<id>) or modify targets.dev.variables.warehouse_id locally.
 
 3. Deploy bundle to create the job resource:
    databricks bundle deploy --target dev --profile <profile>
